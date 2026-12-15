@@ -11,9 +11,9 @@ export const entityLinks: Record<string, string> = {
   'UC Berkeley Sky Computing Lab': 'https://sky.cs.berkeley.edu/',
   'Sky Computing Lab': 'https://sky.cs.berkeley.edu/',
   'UC Berkeley': 'https://www.berkeley.edu/',
-  'ByteDance Seed': 'https://seed.bytedance.com/en/',
 
   // Projects
+  ArtRL: 'https://artrl.ai/',
   SkyNomad: 'https://arxiv.org/abs/2601.06520',
   SkyWalker: 'https://arxiv.org/abs/2505.24095',
   EvoX: 'https://arxiv.org/abs/2602.23413',

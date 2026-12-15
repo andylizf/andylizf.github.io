@@ -1,11 +1,46 @@
 export const profile = {
   name: 'Zhifei Li',
-  headline: 'Ph.D. Student in Computer Science, Princeton University',
+  headline: 'Computer Science Ph.D. · Princeton University',
   summary:
-    'I am a Ph.D. student in Computer Science at Princeton University, advised by Tri Dao and Ravi Netravali. My research centers on machine learning systems and algorithm–system co-design, with a current focus on evolving RL environments and GPU kernels for high-fidelity simulation.',
+    'I am a Ph.D. student in Computer Science at Princeton University, advised by Tri Dao and Ravi Netravali. My research centers on machine learning systems and algorithm–system co-design, with a focus on living training data for agentic RL and GPU kernels for high-fidelity simulation.',
   priorSummary:
-    'Previously, I was a Visiting Student Researcher at the Sky Computing Lab at UC Berkeley, advised by Ion Stoica, where I also worked with Matei Zaharia and Joseph E. Gonzalez, and a research intern at ByteDance Seed on kernel agent training. I received my B.S. in Computer Science (Turing Honors Class) from Renmin University of China.',
+    'Previously, I worked at the Sky Computing Lab at UC Berkeley with Ion Stoica, Matei Zaharia, and Joseph E. Gonzalez, and co-founded Cheese. B.S. in Computer Science (Turing Honors Class), Renmin University of China.',
   photo: '/images/profile.jpg',
+  affiliations: [
+    {
+      name: 'Princeton University',
+      role: 'CS Ph.D. · Since Sep 2026',
+      logo: '/images/princeton-seal.svg',
+      alt: 'Princeton University seal',
+    },
+    {
+      name: 'UC Berkeley Sky Lab',
+      role: 'Prev. Visiting Researcher',
+      logo: '/images/berkeley-seal.svg',
+      alt: 'UC Berkeley seal',
+    },
+    {
+      name: 'Cheese',
+      role: 'Co-founder · okcheese.com',
+      logo: '/images/cheese-logo.svg',
+      alt: 'Cheese logo',
+    },
+  ],
+  flagship: {
+    title: 'ArtRL',
+    badge: 'New Release',
+    logo: '/images/artrl-logo.svg',
+    figure: '/images/artrl-curves.svg',
+    figureAlt: 'ArtRL Terminal-Bench 2.1 scaling curves across Qwen3.5 9B, 35B-A3B, and 122B-A10B',
+    slogan: 'Evolve tasks online. Watch your RL climb.',
+    description:
+      'ArtRL turns static RL tasks into living training data via async coding agents: Qwen3.5-9B reaches 40.2% on Terminal-Bench 2.1 (surpassing 35B Fixed RL at 39.6%) from 1,235 seeds, with gains scaling to 122B-A10B.',
+    links: [
+      { label: 'artrl.ai', url: 'https://artrl.ai/' },
+      { label: 'Paper', url: 'https://arxiv.org/pdf/2612.21970' },
+      { label: 'Code', url: 'https://github.com/facebookresearch/ArtRL' },
+    ],
+  },
   links: [
     {
       id: 'email',
@@ -41,33 +76,27 @@ export const profile = {
   researchInterests: [
     'Machine Learning Systems',
     'Algorithm–System Co-Design',
+    'Living Training Data for RL',
     'GPU Simulation Kernels',
-    'RL Environments',
   ],
   ongoingResearch: [
     {
-      area: 'RL for Terminal Agents',
-      title: 'Tasks That Evolve with the Model',
-      summary:
-        'Static human-written tasks stop teaching once a model solves them. I built an online RL loop in which training tasks rewrite themselves harder or easier from live rollouts, lifting a 9B model from 17% to 30% on Terminal-Bench 2.',
-    },
-    {
       area: 'Numerical & GPU Co-Design',
       title: 'High-Fidelity Tactile Simulation',
-      summary:
-        'Accurate contact and tactile simulators often run slower than real time, limiting robot data generation. By co-designing the numerical solver with its GPU execution, I built a general solver that runs 22–30× faster at equal physical error without per-scene tuning.',
+      detail: 'Co-designing numerical solvers with GPU kernels for robot learning',
+      metric: '22–30× faster at equal error',
     },
   ],
   news: [
     {
+      date: 'Dec 2026',
+      isoDate: '2026-12',
+      text: 'Released ArtRL, reaching 40.2% on Terminal-Bench 2.1 at 9B and surpassing 35B Fixed RL (39.6%).',
+    },
+    {
       date: 'Sep 2026',
       isoDate: '2026-09',
       text: 'Started a CS Ph.D. at Princeton University, advised by Tri Dao and Ravi Netravali.',
-    },
-    {
-      date: 'Aug 2026',
-      isoDate: '2026-08',
-      text: 'Completed a research internship at ByteDance Seed on kernel agent training.',
     },
     {
       date: 'Jul 2026',
@@ -213,8 +242,10 @@ export const profile = {
       name: 'LEANN',
       repo: 'StarTrail-org/LEANN',
       url: 'https://github.com/StarTrail-org/LEANN',
+      logo: '/images/leann-logo.png',
+      logoType: 'wordmark',
       stars: 13873,
-      role: 'Co-author & release lead',
+      role: "Co-author & release lead · MLSys '26 Best Paper",
       impact: '97% less storage · 40k+ downloads',
       summary:
         'Low-storage vector index enabling on-device personal RAG by recomputing embeddings on demand.',
@@ -224,22 +255,26 @@ export const profile = {
       name: 'PixelRAG',
       repo: 'StarTrail-org/PixelRAG',
       url: 'https://github.com/StarTrail-org/PixelRAG',
+      logo: '/images/pixelrag-logo.png',
+      logoType: 'icon',
       stars: 11471,
-      role: 'Co-first author',
+      role: "Co-first author · ICML '26 EMM-QA",
       impact: '8M+ web pages · API & pip package',
       summary:
-        'Retrieval over rendered web screenshots instead of parsed HTML, shipped as an API and coding-agent skill.',
+        'Retrieval over rendered web screenshots instead of parsed HTML, shipped as an API and pip package.',
     },
     {
       id: 'skypilot',
       name: 'SkyPilot',
       repo: 'skypilot-org/skypilot',
       url: 'https://github.com/skypilot-org/skypilot',
+      logo: '/images/skypilot-logo.png',
+      logoType: 'wordmark',
       stars: 10974,
       role: 'Top 10 contributor · 50+ PRs',
       impact: 'SkyServe HA Controller · 30k+ LOC',
       summary:
-        'Built the High Availability Controller for SkyServe across multi-cloud failures, adopted by Hypermode and others.',
+        'Built the High Availability Controller for SkyServe across multi-cloud failures, adopted in production.',
     },
   ],
 } as const;
@@ -270,6 +305,20 @@ export const publications: readonly PublicationItem[] = [
     note: 'To appear',
     takeaway: 'Multi-region spot scheduling that cuts AI batch job cost by over 50% compared to prior systems.',
     paperUrl: 'https://arxiv.org/abs/2601.06520',
+    featured: true,
+  },
+  {
+    year: 2026,
+    title: 'ArtRL: Adaptively Rewriting Tasks Online for Agentic RL',
+    authors:
+      'Yichuan Wang*, Zhifei Li*, Fangzhou Zhao*, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez',
+    venue: 'arXiv',
+    note: 'Preprint',
+    takeaway:
+      'Treats RL tasks as living training data via async coding agents; Qwen3.5-9B reaches 40.2% on Terminal-Bench 2.1 (surpassing 35B Fixed RL at 39.6%) with gains scaling to 122B-A10B.',
+    paperUrl: 'https://arxiv.org/pdf/2612.21970',
+    codeUrl: 'https://github.com/facebookresearch/ArtRL',
+    projectUrl: 'https://artrl.ai/',
     featured: true,
   },
   {
