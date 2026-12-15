@@ -2,28 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Publication from '../components/Publication.astro';
 import LinkedText from '../components/LinkedText.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import SystemDiagram from '../components/SystemDiagram.astro';
 import { getCollection } from 'astro:content';
 import { profile, publications } from '../data/profile';
-import { fetchStars, formatStars, formatStarsCoarse } from '../lib/github';
+import { fetchStars, formatStars } from '../lib/github';
 
-// Resolved at build time; the daily deploy run is what keeps these fresh.
 const openSource = await Promise.all(
   profile.openSource.map(async (project) => ({
     ...project,
     stars: await fetchStars(project.repo, project.stars),
   })),
 );
-const contributedStars = openSource.reduce((total, project) => total + project.stars, 0);
 
 const insights = (await getCollection('insights'))
   .filter((post) => !post.data.draft && post.data.date <= new Date())
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
-const selectedPublications = publications.filter((item) => item.featured).slice(0, 5);
+const selectedPublications = publications.filter((item) => item.featured);
 
-// Sort awards newest-first from their "MMM YYYY" (or "YYYY") date strings,
-// so the list stays chronological no matter what order they're authored in.
 function awardRank(date: string): number {
   const match = date.match(/^(?:([A-Za-z]+)\s+)?(\d{4})$/);
   if (!match) return 0;
@@ -31,177 +29,211 @@ function awardRank(date: string): number {
   return Number(match[2]) * 12 + month;
 }
 const sortedAwards = [...profile.awards].sort((a, b) => awardRank(b.date) - awardRank(a.date));
+
+const initialNews = profile.news.slice(0, 5);
+const olderNews = profile.news.slice(5);
 ---
 
 <BaseLayout
-  title="Zhifei Li | ML Systems Researcher"
-  description="Zhifei Li is a PhD student in Computer Science at Princeton University working broadly on machine learning systems."
+  title="Zhifei Li"
+  description="Zhifei Li is a Computer Science Ph.D. student at Princeton University working on machine learning systems."
 >
-  <section class="sheet hero">
-    <div class="hero-grid">
-      <div class="reveal reveal-1">
-        <p class="eyebrow">ML Systems · Training + Inference Infrastructure</p>
-        <h1>Zhifei Li</h1>
-        <p class="lead">{profile.headline}</p>
-        <p class="body"><LinkedText text={profile.summary} /></p>
-        <div class="cta-row">
-          <a class="button button-primary" href="/publications">View publications</a>
-          <a class="button" href="/cv/andylizf_cv.pdf">Open CV</a>
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-mobile-top">
+            <img class="avatar-mobile" src={profile.photo} alt="Portrait of Zhifei Li" width="76" height="76" />
+            <div>
+              <p class="hero-status">
+                <span class="status-rule" aria-hidden="true"></span>
+                <span>Ph.D. Student · Princeton CS</span>
+              </p>
+              <h1>Zhifei Li</h1>
+            </div>
+          </div>
+
+          <p class="hero-bio"><LinkedText text={profile.summary} /></p>
+          <p class="hero-bio"><LinkedText text={profile.priorSummary} /></p>
+
+          <div class="social-bar">
+            {profile.links.map((link) => (
+              <a
+                class="icon-btn"
+                href={link.url}
+                target={link.id === 'email' ? undefined : '_blank'}
+                rel={link.id === 'email' ? undefined : 'noreferrer'}
+                aria-label={link.label}
+                title={link.label}
+              >
+                <SocialIcon name={link.id} />
+              </a>
+            ))}
+            <a class="cv-pill" href="/cv/andylizf_cv.pdf">
+              <span>Curriculum Vitae</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <div class="link-row">
-          {profile.links.map((link) => (
-            <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
-          ))}
-        </div>
+
+        <aside class="hero-aside">
+          <img class="portrait" src={profile.photo} alt="Portrait of Zhifei Li" width="224" height="224" />
+        </aside>
       </div>
 
-      <aside class="profile-card reveal reveal-2">
-        <div class="avatar-frame" data-tag="Zhifei Li">
-          <img class="avatar" src={profile.photo} alt="Portrait of Zhifei Li" />
-        </div>
-        <dl class="spec-list">
-          <div>
-            <dt>Current</dt>
-            <strong>Princeton CS PhD · Since Sep 2026</strong>
-          </div>
-          <div>
-            <dt>Advised by</dt>
-            <strong><LinkedText text="Tri Dao" /> · <LinkedText text="Ravi Netravali" /></strong>
-          </div>
-          <div>
-            <dt>Previously</dt>
-            <strong><LinkedText text="Sky Computing Lab" /> · <LinkedText text="UC Berkeley" /></strong>
-          </div>
-          <div>
-            <dt>Focus</dt>
-            <strong>Training · Inference · Efficiency</strong>
-          </div>
-          <div>
-            <dt>Builder</dt>
-            <strong>{formatStarsCoarse(contributedStars)}★ contributed · 40k+ users</strong>
-          </div>
-        </dl>
-      </aside>
+      <ul class="topic-strip" aria-label="Research focus">
+        {profile.researchInterests.map((interest) => (
+          <li>{interest}</li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <div class="sheet region">
-    <div class="page-grid">
-      <div class="page-main">
-        <section class="block">
-          <p class="eyebrow">Research</p>
-          <h2>Research interests</h2>
-          <ul class="interests">
-            {profile.researchInterests.map((interest) => (
-              <li>{interest}</li>
-            ))}
-          </ul>
-          <p class="research-note"><LinkedText text={profile.researchSummary} /></p>
-        </section>
-
-        <section class="block">
-          <div class="region-head">
-            <div>
-              <p class="eyebrow">Selected work</p>
-              <h2>Publications</h2>
-            </div>
-            <a class="more" href="/publications">All publications</a>
-          </div>
-          <div class="pub-list">
-            {selectedPublications.map((publication) => <Publication publication={publication} />)}
-          </div>
-          <p class="meta research-note">* denotes equal contribution.</p>
-        </section>
-
-        <section class="block">
-          <p class="eyebrow">Builder lens</p>
-          <h2>Open source</h2>
-          <div class="oss-list">
-            {openSource.map((project) => (
-              <article class="oss-item">
-                <h3>
-                  <a href={project.url} target="_blank" rel="noreferrer">{project.name}</a>
-                  <a
-                    class="star-chip"
-                    href={`${project.url}/stargazers`}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={`${project.stars.toLocaleString('en-US')} stars on GitHub`}
-                  >
-                    <span aria-hidden="true">★</span>
-                    {formatStars(project.stars)}
-                    <span class="sr-only"> stars on GitHub</span>
-                  </a>
-                </h3>
-                <p>{project.summary}</p>
-                <ul class="oss-metrics">
-                  {project.metrics.map((metric) => (<li>{metric}</li>))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section class="block">
-          <div class="region-head">
-            <div>
-              <p class="eyebrow">Writing</p>
-              <h2>Latest insights</h2>
-            </div>
-            <a class="more" href="/insights">All insights</a>
-          </div>
-          <div class="entry-list">
-            {insights.map((post) => (
-              <article class="entry">
-                <h3><a href={`/insights/${post.id}/`}>{post.data.title}</a></h3>
-                <p class="date">{post.data.date.toLocaleDateString('en-US', { dateStyle: 'medium' })}</p>
-                <div class="tags">
-                  {post.data.tags.map((tag) => (<span>{tag}</span>))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2>Ongoing Research</h2>
       </div>
+      <div class="threads-grid">
+        {profile.ongoingResearch.map((thread) => (
+          <article class="thread-item">
+            <p class="thread-area">{thread.area}</p>
+            <h3>{thread.title}</h3>
+            <p>{thread.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-      <aside class="sidebar-stack">
-        <section class="block">
-          <p class="eyebrow">Log</p>
-          <h2>News</h2>
-          <ul class="log">
-            {profile.news.map((item) => (
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2>Selected Publications</h2>
+        <a class="section-link" href="/publications">All publications →</a>
+      </div>
+      <div class="pub-list">
+        {selectedPublications.map((publication) => (
+          <Publication publication={publication} showYear={true} />
+        ))}
+      </div>
+      <p class="footnote">* denotes equal contribution.</p>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2>Open-Source Systems</h2>
+      </div>
+      <div class="systems-grid">
+        {openSource.map((project) => (
+          <a class="sys-card" href={project.url} target="_blank" rel="noreferrer">
+            <SystemDiagram project={project.id} />
+            <div class="sys-card-top">
+              <h3>{project.name}</h3>
+              <span class="star-count" title={`${project.stars.toLocaleString('en-US')} stars on GitHub`}>
+                ★ {formatStars(project.stars)}
+              </span>
+            </div>
+            <p class="sys-role">{project.role}</p>
+            <p class="sys-summary">{project.summary}</p>
+            <p class="sys-meta">{project.impact}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {insights.length > 0 && (
+    <section class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Insights</h2>
+          <a class="section-link" href="/insights">All notes →</a>
+        </div>
+        <div class="insights-list">
+          {insights.map((post) => (
+            <a class="insight-row" href={`/insights/${post.id}/`}>
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                {post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+              </time>
+              <span class="insight-title">{post.data.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2>News</h2>
+      </div>
+      <ul class="news-list">
+        {initialNews.map((item) => (
+          <li>
+            <time datetime={item.isoDate}>{item.date}</time>
+            <p><LinkedText text={item.text} /></p>
+          </li>
+        ))}
+      </ul>
+      {olderNews.length > 0 && (
+        <details class="news-more">
+          <summary>
+            <span class="summary-closed">Show {olderNews.length} earlier updates</span>
+            <span class="summary-open">Hide earlier updates</span>
+          </summary>
+          <ul class="news-list news-list-extra">
+            {olderNews.map((item) => (
               <li>
-                <time>{item.date}</time>
+                <time datetime={item.isoDate}>{item.date}</time>
                 <p><LinkedText text={item.text} /></p>
               </li>
             ))}
           </ul>
-        </section>
-
-        <section class="block">
-          <p class="eyebrow">Honors</p>
-          <h2>Awards</h2>
-          <ul class="awards">
-            {sortedAwards.map((award) => (
-              <li>
-                <div class="title">
-                  <strong>{award.title}</strong>
-                  <time>{award.date}</time>
-                </div>
-                <p class="detail">{award.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section class="block">
-          <p class="eyebrow">Community</p>
-          <h2>Service</h2>
-          <ul class="service">
-            {profile.service.map((item) => (<li><LinkedText text={item} /></li>))}
-          </ul>
-        </section>
-      </aside>
+        </details>
+      )}
     </div>
-  </div>
+  </section>
+
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2>Honors &amp; Awards</h2>
+      </div>
+      <ul class="awards-grid">
+        {sortedAwards.map((award) => (
+          <li class={'major' in award && award.major ? 'is-major' : undefined}>
+            <time datetime={award.isoDate}>{award.date}</time>
+            <div>
+              <strong>{award.title}</strong>
+              <span class="award-detail">
+                {award.zh && <span lang="zh-CN">{award.zh}</span>}
+                {award.zh && award.selectivity && ' · '}
+                {award.selectivity}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-band section-last">
+    <div class="container">
+      <div class="section-head">
+        <h2>Service &amp; Leadership</h2>
+      </div>
+      <ul class="service-grid">
+        {profile.service.map((item) => (
+          <li>
+            <strong>{item.role}</strong>
+            <span><LinkedText text={item.detail} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>

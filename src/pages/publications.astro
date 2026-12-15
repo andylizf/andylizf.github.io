@@ -4,7 +4,7 @@ import Publication from '../components/Publication.astro';
 import { publications } from '../data/profile';
 
 const groupedPublications = Object.entries(
-  publications.reduce<Record<string, typeof publications[number][]>>((groups, publication) => {
+  publications.reduce<Record<string, (typeof publications)[number][]>>((groups, publication) => {
     const key = String(publication.year);
     (groups[key] ??= []).push(publication);
     return groups;
@@ -14,23 +14,35 @@ const groupedPublications = Object.entries(
 
 <BaseLayout
   title="Publications | Zhifei Li"
-  description="Selected publications and preprints by Zhifei Li in machine learning systems."
+  description="Publications and preprints by Zhifei Li in machine learning systems."
 >
-  <section class="sheet page-title">
-    <p class="eyebrow">Publications</p>
-    <h1>Research output</h1>
-    <p class="meta">* denotes equal contribution.</p>
+  <section class="page-header">
+    <div class="container">
+      <h1>Publications</h1>
+      <p class="page-sub">
+        Papers and preprints in machine learning systems. Full citation list on{' '}
+        <a href="https://scholar.google.com/citations?user=7MiEsfAAAAAJ" target="_blank" rel="noreferrer">
+          Google Scholar ↗
+        </a>
+        . * denotes equal contribution.
+      </p>
+    </div>
   </section>
 
-  {groupedPublications.map(([year, items]) => (
-    <section class="sheet region">
-      <div class="year-head">
-        {year}
-        <span class="count">{items.length} {items.length === 1 ? 'entry' : 'entries'}</span>
+  <section class="section-band section-last">
+    <div class="container">
+      <div class="pub-years">
+        {groupedPublications.map(([year, items]) => (
+          <div class="pub-year-group">
+            <h2 class="pub-year-heading">{year}</h2>
+            <div class="pub-list">
+              {items.map((publication) => (
+                <Publication publication={publication} showYear={false} />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-      <div class="pub-list">
-        {items.map((publication) => <Publication publication={publication} />)}
-      </div>
-    </section>
-  ))}
+    </div>
+  </section>
 </BaseLayout>

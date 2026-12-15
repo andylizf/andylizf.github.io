@@ -7,24 +7,29 @@ const insights = (await getCollection('insights'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<BaseLayout title="Insights | Zhifei Li" description="Weekly insight memos and flagship essays.">
-  <section class="sheet page-title">
-    <p class="eyebrow">Insights</p>
-    <h1>Notes &amp; essays</h1>
-    <p class="meta">Weekly insight memos, monthly flagship essays, and durable thesis updates.</p>
+<BaseLayout title="Insights | Zhifei Li" description="Technical notes and essays by Zhifei Li.">
+  <section class="page-header">
+    <div class="container">
+      <p class="page-kicker">Insights</p>
+      <h1>Notes &amp; Essays</h1>
+      <p class="page-sub">Technical notes on ML systems, training infrastructure, and research engineering.</p>
+    </div>
   </section>
 
-  <div class="sheet region">
-    <div class="entry-list" style="max-width:72ch">
-      {insights.map((post) => (
-        <article class="entry">
-          <h2><a href={`/insights/${post.id}/`}>{post.data.title}</a></h2>
-          <p class="date">{post.data.date.toLocaleDateString('en-US', { dateStyle: 'long' })}</p>
-          <div class="tags">
-            {post.data.tags.map((tag) => (<span>{tag}</span>))}
-          </div>
-        </article>
-      ))}
+  <section class="section-band">
+    <div class="container">
+      {insights.length > 0 ? (
+        <div class="insights-list">
+          {insights.map((post) => (
+            <a class="insight-row" href={`/insights/${post.id}/`}>
+              <time>{post.data.date.toLocaleDateString('en-US', { dateStyle: 'medium' })}</time>
+              <span class="insight-title">{post.data.title}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="page-sub">New technical notes are on the way. See <a href="/publications">Publications</a> in the meantime.</p>
+      )}
     </div>
-  </div>
+  </section>
 </BaseLayout>

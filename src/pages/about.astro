@@ -6,68 +6,93 @@ import { profile } from '../data/profile';
 
 <BaseLayout
   title="About | Zhifei Li"
-  description="About Zhifei Li's research agenda, affiliations, and builder-oriented work in AI systems."
+  description="Background, research approach, and open-source engineering work of Zhifei Li."
 >
-  <section class="sheet page-title">
-    <p class="eyebrow">About</p>
-    <h1>Research identity first</h1>
+  <section class="page-header">
+    <div class="container">
+      <h1>About</h1>
+      <p class="page-sub">{profile.headline}</p>
+    </div>
   </section>
 
-  <div class="sheet region">
-    <div class="about-grid">
-      <div class="content-stack">
-        <section class="block">
-          <p class="lead"><LinkedText text={profile.summary} /></p>
-          <p class="research-note"><LinkedText text={profile.researchSummary} /></p>
-        </section>
+  <section class="section-band section-last">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-main">
+          <div class="about-block">
+            <h2>Research Perspective</h2>
+            <p>
+              I work at the boundary where algorithmic choices and systems constraints reshape one another. Rather
+              than treating models, training tasks, or numerical methods as fixed inputs to a static runtime, I build
+              environments and execution engines that co-evolve together.
+            </p>
+            <p>
+              At <LinkedText text="Princeton University" />, my work with <LinkedText text="Tri Dao" /> and{' '}
+              <LinkedText text="Ravi Netravali" /> follows two threads: online RL pipelines where coding tasks adapt to
+              the agent as it improves, and GPU-native numerical solvers that bring high-fidelity contact simulation
+              close to hardware limits.
+            </p>
+          </div>
 
-        <section class="block">
-          <p class="eyebrow">Agenda</p>
-          <h2>Research agenda</h2>
-          <ul class="interests">
-            {profile.researchInterests.map((interest) => (<li>{interest}</li>))}
-          </ul>
-        </section>
+          <div class="about-block">
+            <h2>Engineering &amp; Open Source</h2>
+            <p>
+              On <a href="https://github.com/skypilot-org/skypilot" target="_blank" rel="noreferrer">SkyPilot</a>, I
+              contributed 50+ pull requests and built the SkyServe High Availability Controller to keep model serving
+              deployments resilient across node and region failures.
+            </p>
+            <p>
+              At UC Berkeley's <LinkedText text="Sky Computing Lab" />, I co-authored and led the open-source release
+              of <a href="https://github.com/StarTrail-org/LEANN" target="_blank" rel="noreferrer">LEANN</a>, cutting
+              local vector-index storage by 97% via selective recomputation (Best Paper Award,{' '}
+              <LinkedText text="MLSys 2026" />), and co-led{' '}
+              <a href="https://github.com/StarTrail-org/PixelRAG" target="_blank" rel="noreferrer">PixelRAG</a>,
+              building its screenshot renderer and hosted retrieval service behind pixelrag.ai.
+            </p>
+            <p>
+              Earlier, during undergrad at Renmin University of China, I co-founded{' '}
+              <a href="https://okcheese.com" target="_blank" rel="noreferrer">Cheese</a>, a project-based learning
+              platform where students build software alongside AI agents while retaining ownership of architectural
+              decisions.
+            </p>
+          </div>
+        </div>
 
-        <section class="block">
-          <p class="eyebrow">Builder lens</p>
-          <h2>Systems ideas into tools people use</h2>
-          <p><LinkedText text={profile.builderSummary} /></p>
-          <p>
-            On <a href="https://github.com/skypilot-org/skypilot" target="_blank" rel="noreferrer">SkyPilot</a>,
-            I built the High Availability Controller for SkyServe — the layer that keeps model serving
-            online across node and region failures — now adopted by startups including Hypermode. On
-            <a href="https://github.com/StarTrail-org/LEANN" target="_blank" rel="noreferrer">LEANN</a>, I led the
-            push from research prototype to a low-storage vector index that runs on personal devices, with
-            tens of thousands of downloads and a Best Paper Award at <LinkedText text="MLSys 2026" />.
-          </p>
-        </section>
+        <aside class="about-rail">
+          <div class="rail-group">
+            <p class="rail-label">Current</p>
+            <p>Ph.D. in Computer Science, <LinkedText text="Princeton University" /></p>
+            <p class="rail-muted">Since Sep 2026 · Advised by <LinkedText text="Tri Dao" /> &amp; <LinkedText text="Ravi Netravali" /></p>
+          </div>
+          <div class="rail-group">
+            <p class="rail-label">Previous Experience</p>
+            <p>Research Intern, <LinkedText text="ByteDance Seed" /> (Summer 2026)</p>
+            <p class="rail-muted">
+              Visiting Student Researcher, <LinkedText text="Sky Computing Lab" />, <LinkedText text="UC Berkeley" /> (2025)
+            </p>
+          </div>
+          <div class="rail-group">
+            <p class="rail-label">Education</p>
+            <p>B.S. in Computer Science, Turing Honors Class</p>
+            <p class="rail-muted">Renmin University of China · <span class="nowrap">2022–2026</span></p>
+          </div>
+          <div class="rail-group">
+            <p class="rail-label">Links</p>
+            <div class="rail-links">
+              {profile.links.map((link) => (
+                <a
+                  href={link.url}
+                  target={link.id === 'email' ? undefined : '_blank'}
+                  rel={link.id === 'email' ? undefined : 'noreferrer'}
+                >
+                  {link.label}{link.id === 'email' ? '' : ' ↗'}
+                </a>
+              ))}
+              <a href="/cv/andylizf_cv.pdf">Curriculum Vitae ↗</a>
+            </div>
+          </div>
+        </aside>
       </div>
-
-      <aside class="meta-rail">
-        <div>
-          <p class="block-head">Current</p>
-          <p>CS PhD, <LinkedText text="Princeton University" /> · Since Sep 2026</p>
-        </div>
-        <div>
-          <p class="block-head">Advised by</p>
-          <p><LinkedText text="Tri Dao" /> · <LinkedText text="Ravi Netravali" /></p>
-        </div>
-        <div>
-          <p class="block-head">Previously</p>
-          <p>Visiting Student Researcher, <LinkedText text="Sky Computing Lab" />, <LinkedText text="UC Berkeley" /></p>
-        </div>
-        <div>
-          <p class="block-head">Education</p>
-          <p>B.S. in Computer Science, Turing Honors Class, <LinkedText text="Renmin University of China" /></p>
-        </div>
-        <div>
-          <p class="block-head">Elsewhere</p>
-          {profile.links.map((link) => (
-            <a href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>
-          ))}
-        </div>
-      </aside>
     </div>
-  </div>
+  </section>
 </BaseLayout>

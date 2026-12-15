@@ -36,9 +36,3 @@ export function formatStars(count: number): string {
   if (count < 1000) return String(count);
   return `${(count / 1000).toFixed(1)}k`;
 }
-
-/** 32342 -> "32k" — for the roll-up figure, where a decimal reads as false precision. */
-export function formatStarsCoarse(count: number): string {
-  if (count < 1000) return String(count);
-  return `${Math.round(count / 1000)}k`;
-}

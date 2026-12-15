@@ -15,18 +15,24 @@ const { Content } = await render(post);
 ---
 
 <BaseLayout title={`${post.data.title} | Insights`}>
-  <div class="sheet region">
-    <article class="content">
-      <p class="eyebrow">Insight</p>
-      <h1>{post.data.title}</h1>
-      <p class="meta">{post.data.date.toLocaleDateString('en-US', { dateStyle: 'long' })}</p>
-      <div class="tags">
-        {post.data.tags.map((tag: string) => (
-          <span>{tag}</span>
-        ))}
-      </div>
-      <hr />
-      <Content />
-    </article>
-  </div>
+  <section class="section-band section-last">
+    <div class="container">
+      <article class="content">
+        <p class="page-kicker">Insight</p>
+        <h1>{post.data.title}</h1>
+        <p class="meta">
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>
+            {post.data.date.toLocaleDateString('en-US', { dateStyle: 'long' })}
+          </time>
+        </p>
+        <div class="tags">
+          {post.data.tags.map((tag: string) => (
+            <span>{tag}</span>
+          ))}
+        </div>
+        <hr />
+        <Content />
+      </article>
+    </div>
+  </section>
 </BaseLayout>

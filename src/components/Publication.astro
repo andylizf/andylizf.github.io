@@ -1,25 +1,21 @@
 ---
-// One publication entry. Shared by the home page and /publications so the two
-// never drift apart.
+import type { PublicationItem } from '../data/profile';
+
 interface Props {
-  publication: {
-    title: string;
-    authors: string;
-    venue: string;
-    venueUrl?: string;
-    note?: string;
-    honor?: string;
-    paperUrl?: string;
-    codeUrl?: string;
-    projectUrl?: string;
-  };
+  publication: PublicationItem;
+  showYear?: boolean;
 }
 
-const { publication } = Astro.props;
+const { publication, showYear = true } = Astro.props;
 
-// Split the author string, keeping any trailing equal-contribution mark attached
-// so "Zhifei Li*" stays a single highlighted unit rather than orphaning the "*".
-const authorParts = publication.authors.split(/(Zhifei Li\*?)/g);
+// Format every co-first author asterisk uniformly as a superscript with sr-only context.
+const authorTokens = publication.authors.split(',').map((raw) => {
+  const token = raw.trim();
+  const isEqual = token.endsWith('*');
+  const name = isEqual ? token.slice(0, -1) : token;
+  const isMe = name === 'Zhifei Li';
+  return { name, isEqual, isMe };
+});
 
 const resourceLinks = [
   { label: 'Paper', url: publication.paperUrl },
@@ -28,41 +24,54 @@ const resourceLinks = [
 ].filter((link): link is { label: string; url: string } => Boolean(link.url));
 ---
 
-<article class="pub-item">
-  <div class="pub-tags">
-    {publication.venueUrl ? (
-      <a class="venue-chip" href={publication.venueUrl} target="_blank" rel="noreferrer">
-        {publication.venue}
-      </a>
-    ) : (
-      <span class="venue-chip">{publication.venue}</span>
-    )}
-    {publication.honor && <span class="honor-chip">{publication.honor}</span>}
-    {publication.note && <span class="note-chip">{publication.note}</span>}
-  </div>
-  <h3>
-    {publication.paperUrl ? (
-      <a href={publication.paperUrl} target="_blank" rel="noreferrer">{publication.title}</a>
-    ) : (
-      publication.title
-    )}
-  </h3>
-  <p class="pub-authors">
-    {authorParts.map((part) =>
-      /^Zhifei Li/.test(part) ? (
-        <span class="me">Zhifei Li{part.endsWith('*') && (
-          <sup class="eq" aria-label="equal contribution">*</sup>
-        )}</span>
+<article class={`pub-row spotlight-row ${showYear ? 'with-year' : 'no-year'}`}>
+  {showYear && <div class="pub-year">{publication.year}</div>}
+  <div class="pub-main">
+    <h3 class="pub-title">
+      {publication.paperUrl ? (
+        <a href={publication.paperUrl} target="_blank" rel="noreferrer">{publication.title}</a>
       ) : (
-        part
-      ),
-    )}
-  </p>
-  {resourceLinks.length > 0 && (
-    <div class="pub-meta">
-      {resourceLinks.map((link) => (
-        <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+        publication.title
+      )}
+    </h3>
+    <p class="pub-authors">
+      {authorTokens.map((author, index) => (
+        <>
+          {index > 0 && ', '}
+          <span class={author.isMe ? 'me' : undefined}>
+            {author.name}
+            {author.isEqual && (
+              <>
+                <sup class="eq" aria-hidden="true">*</sup>
+                <span class="sr-only"> (equal contribution)</span>
+              </>
+            )}
+          </span>
+        </>
       ))}
+    </p>
+    <div class="pub-meta-line">
+      <div class="pub-venue-group">
+        {publication.venueUrl ? (
+          <a class="pub-venue" href={publication.venueUrl} target="_blank" rel="noreferrer">
+            {publication.venue}
+          </a>
+        ) : (
+          <span class="pub-venue">{publication.venue}</span>
+        )}
+        {publication.note && <span class="pub-note">· {publication.note}</span>}
+        {publication.honor && <span class="honor-text">★ {publication.honor}</span>}
+      </div>
+      {resourceLinks.length > 0 && (
+        <div class="pub-actions">
+          {resourceLinks.map((link) => (
+            <a href={link.url} target="_blank" rel="noreferrer">
+              {link.label} <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
-  )}
+    <p class="pub-takeaway">{publication.takeaway}</p>
+  </div>
 </article>

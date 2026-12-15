@@ -1,145 +1,274 @@
 export const profile = {
   name: 'Zhifei Li',
-  headline: 'Computer Science PhD student at Princeton University',
+  headline: 'Ph.D. Student in Computer Science, Princeton University',
   summary:
-    "I'm a PhD student in Computer Science at Princeton University, advised by Tri Dao and Ravi Netravali. I previously worked as a Visiting Student Researcher at the Sky Computing Lab at UC Berkeley, advised by Ion Stoica, and also collaborated with Joseph E. Gonzalez and Matei Zaharia. I completed my B.S. in Computer Science (Turing Honors Class) at Renmin University of China.",
-  researchSummary:
-    'I work broadly on machine learning systems, with interests in efficient infrastructure, training and inference systems, and the design of systems for emerging AI workloads.',
-  builderSummary:
-    'Alongside research, I translate ML systems ideas into infrastructure and tools that people actually use — from a high-availability controller running in production to a vector index with tens of thousands of users.',
+    'I am a Ph.D. student in Computer Science at Princeton University, advised by Tri Dao and Ravi Netravali. My research centers on machine learning systems and algorithm–system co-design, with a current focus on evolving RL environments and GPU kernels for high-fidelity simulation.',
+  priorSummary:
+    'Previously, I was a Visiting Student Researcher at the Sky Computing Lab at UC Berkeley, advised by Ion Stoica, where I also worked with Matei Zaharia and Joseph E. Gonzalez, and a research intern at ByteDance Seed on kernel agent training. I received my B.S. in Computer Science (Turing Honors Class) from Renmin University of China.',
   photo: '/images/profile.jpg',
   links: [
     {
+      id: 'email',
+      label: 'Email',
+      url: 'mailto:andylizf@gmail.com',
+    },
+    {
+      id: 'scholar',
       label: 'Google Scholar',
       url: 'https://scholar.google.com/citations?user=7MiEsfAAAAAJ',
     },
     {
-      label: 'ORCID',
-      url: 'https://orcid.org/0009-0003-1488-4871',
-    },
-    {
+      id: 'github',
       label: 'GitHub',
       url: 'https://github.com/andylizf',
     },
     {
+      id: 'x',
       label: 'X',
       url: 'https://x.com/andylizf',
     },
     {
+      id: 'linkedin',
       label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/andylizf',
     },
     {
-      label: 'Email',
-      url: 'mailto:andylizf@gmail.com',
+      id: 'orcid',
+      label: 'ORCID',
+      url: 'https://orcid.org/0009-0003-1488-4871',
     },
   ],
   researchInterests: [
-    'Machine learning systems',
-    'Training and inference infrastructure',
-    'Efficient systems for AI workloads',
-    'Systems support for emerging AI applications',
+    'Machine Learning Systems',
+    'Algorithm–System Co-Design',
+    'GPU Simulation Kernels',
+    'RL Environments',
+  ],
+  ongoingResearch: [
+    {
+      area: 'RL for Terminal Agents',
+      title: 'Tasks That Evolve with the Model',
+      summary:
+        'Static human-written tasks stop teaching once a model solves them. I built an online RL loop in which training tasks rewrite themselves harder or easier from live rollouts, lifting a 9B model from 17% to 30% on Terminal-Bench 2.',
+    },
+    {
+      area: 'Numerical & GPU Co-Design',
+      title: 'High-Fidelity Tactile Simulation',
+      summary:
+        'Accurate contact and tactile simulators often run slower than real time, limiting robot data generation. By co-designing the numerical solver with its GPU execution, I built a general solver that runs 22–30× faster at equal physical error without per-scene tuning.',
+    },
   ],
   news: [
-    { date: 'Sep 2026', text: 'Started a CS PhD at Princeton University, advised by Tri Dao and Ravi Netravali.' },
-    { date: 'Jul 2026', text: 'SkyNomad accepted to NSDI 2027.' },
-    { date: 'May 2026', text: 'LEANN received the Best Paper Award at MLSys 2026.' },
-    { date: 'Apr 2026', text: 'FrontierCS accepted to ICML 2026.' },
-    { date: 'Feb 2026', text: 'LEANN accepted to MLSys 2026.' },
-    { date: 'Aug 2025', text: 'Received CCF Elite Collegiate Award (<100 recipients nationally).' },
-    { date: 'Jul 2025', text: 'Joined UC Berkeley Sky Computing Lab as a Visiting Student Researcher.' },
-    { date: 'May 2025', text: "Received Dean's Scholarship, Gaoling School of AI." },
+    {
+      date: 'Sep 2026',
+      isoDate: '2026-09',
+      text: 'Started a CS Ph.D. at Princeton University, advised by Tri Dao and Ravi Netravali.',
+    },
+    {
+      date: 'Aug 2026',
+      isoDate: '2026-08',
+      text: 'Completed a research internship at ByteDance Seed on kernel agent training.',
+    },
+    {
+      date: 'Jul 2026',
+      isoDate: '2026-07',
+      text: 'SkyNomad accepted to NSDI 2027.',
+    },
+    {
+      date: 'May 2026',
+      isoDate: '2026-05',
+      text: 'LEANN received the Best Paper Award at MLSys 2026.',
+    },
+    {
+      date: 'Apr 2026',
+      isoDate: '2026-04',
+      text: 'FrontierCS accepted to ICML 2026 and EvoX accepted to COLM 2026.',
+    },
+    {
+      date: 'Feb 2026',
+      isoDate: '2026-02',
+      text: 'LEANN accepted to MLSys 2026 and SkyWalker accepted to EuroSys 2026.',
+    },
+    {
+      date: 'Nov 2025',
+      isoDate: '2025-11',
+      text: 'Won First Place at the National Computer System Capability Competition.',
+    },
+    {
+      date: 'Aug 2025',
+      isoDate: '2025-08',
+      text: 'Received the CCF Elite Collegiate Award (<100 recipients nationally).',
+    },
+    {
+      date: 'Jul 2025',
+      isoDate: '2025-07',
+      text: 'Joined UC Berkeley Sky Computing Lab as a Visiting Student Researcher.',
+    },
+    {
+      date: 'May 2025',
+      isoDate: '2025-05',
+      text: "Received Dean's Scholarship, Gaoling School of AI.",
+    },
   ],
   awards: [
     {
       title: 'Beijing Municipal Outstanding Graduate',
-      detail: '北京市优秀毕业生, top 5% of graduates citywide',
+      zh: '北京市优秀毕业生',
+      selectivity: 'top 5% citywide',
       date: 'Jun 2026',
+      isoDate: '2026-06',
+    },
+    {
+      title: 'Best Research Paper Award, MLSys 2026',
+      zh: '',
+      selectivity: 'For LEANN',
+      date: 'May 2026',
+      isoDate: '2026-05',
+      major: true,
     },
     {
       title: 'Wu Yuzhang Scholarship',
-      detail: "吴玉章奖学金, RUC's highest student honor, ≤10 recipients/year",
+      zh: '吴玉章奖学金',
+      selectivity: "RUC's highest student honor · <10/year",
       date: 'May 2026',
+      isoDate: '2026-05',
+      major: true,
+    },
+    {
+      title: 'Pioneer Medal, Renmin University',
+      zh: '先锋奖章',
+      selectivity: '8 of 106',
+      date: 'May 2026',
+      isoDate: '2026-05',
+    },
+    {
+      title: 'First Place, National System Capability Competition',
+      zh: '全国计算机系统能力大赛第一名',
+      selectivity: '1st of ~10,000',
+      date: 'Nov 2025',
+      isoDate: '2025-11',
     },
     {
       title: 'CCF Elite Collegiate Award',
-      detail: 'CCF优秀大学生奖, <100 recipients nationally',
+      zh: 'CCF优秀大学生奖',
+      selectivity: '<100 nationally',
       date: 'Aug 2025',
+      isoDate: '2025-08',
     },
     {
-      title: 'Pioneer Medal',
-      detail: '先锋奖章, Renmin University of China',
-      date: 'May 2026',
-    },
-    {
-      title: "Dean's Scholarship",
-      detail: 'Gaoling School of AI (15/2000)',
+      title: "Dean's Scholarship, Gaoling School of AI",
+      zh: '高瓴人工智能学院院长奖学金',
+      selectivity: '15 of 2,000',
       date: 'May 2025',
+      isoDate: '2025-05',
     },
     {
       title: 'National Scholarship',
-      detail: '国家奖学金, Top 0.2% nationally',
+      zh: '国家奖学金',
+      selectivity: 'top 0.2% nationally',
       date: 'Sep 2024',
+      isoDate: '2024-09',
     },
     {
       title: 'First-Class Scholarship for Social Service',
-      detail: '社会工作一等奖学金, 48/35000',
+      zh: '社会工作一等奖学金',
+      selectivity: '48 of 35,000',
       date: 'Sep 2023',
+      isoDate: '2023-09',
     },
     {
-      title: 'First Prize, NOIP',
-      detail: 'National Olympiad in Informatics in Provinces',
+      title: 'First Prize, NOIP (Beijing)',
+      zh: 'NOIP 一等奖',
+      selectivity: 'National Olympiad in Informatics in Provinces',
       date: 'Dec 2019',
+      isoDate: '2019-12',
     },
   ],
   service: [
-    "MLSys '26 Artifact Evaluation Committee",
-    "USENIX ATC '25 Artifact Evaluation Committee",
-    'Head Teaching Assistant, Introduction to Computer Systems (Fall 2024 and Spring 2025)',
-    'President, RUC Computer Association (Jul 2024 to Jul 2025)',
-  ],
-  // `stars` is the last known count — a fallback for when the build-time GitHub
-  // fetch is rate-limited or offline, so the chip never renders blank.
-  openSource: [
     {
-      name: 'SkyPilot',
-      repo: 'skypilot-org/skypilot',
-      url: 'https://github.com/skypilot-org/skypilot',
-      stars: 10449,
-      metrics: ['Top 10 contributor', '50+ PRs merged', '30k+ LOC'],
-      summary:
-        'Built the High Availability Controller for SkyServe, later adopted by startups including Hypermode.',
+      role: 'Journal & Workshop Reviewer',
+      detail: "IEEE TPAMI · ICML '26 EMM-QA Workshop",
     },
     {
+      role: 'Artifact Evaluation Committee',
+      detail: "OSDI '25 · USENIX ATC '25 · ACM SIGOPS ATC '26 · MLSys '26",
+    },
+    {
+      role: 'Head Teaching Assistant, Introduction to Computer Systems',
+      detail: 'Led 6 TAs for 200+ students · Fall 2024 & Spring 2025',
+    },
+    {
+      role: 'President, RUC Computer Association',
+      detail: '100+ members across 6 departments · 2024–2025',
+    },
+    {
+      role: 'Co-founder, Cheese (okcheese.com)',
+      detail: 'Project-based learning platform with AI agents · since\u00A02023',
+    },
+  ],
+  // `stars` is the fallback when the build-time GitHub API lookup is rate-limited or offline.
+  openSource: [
+    {
+      id: 'leann',
       name: 'LEANN',
       repo: 'StarTrail-org/LEANN',
       url: 'https://github.com/StarTrail-org/LEANN',
-      stars: 12761,
-      metrics: ['40k+ downloads', '600k+ reach', 'research → production'],
+      stars: 13873,
+      role: 'Co-author & release lead',
+      impact: '97% less storage · 40k+ downloads',
       summary:
-        'Led the research-to-production translation of a low-storage vector index for personal devices.',
+        'Low-storage vector index enabling on-device personal RAG by recomputing embeddings on demand.',
     },
     {
+      id: 'pixelrag',
       name: 'PixelRAG',
       repo: 'StarTrail-org/PixelRAG',
       url: 'https://github.com/StarTrail-org/PixelRAG',
-      stars: 9132,
-      metrics: ['10k+ downloads', 'Top contributor', 'live index of 8.28M pages'],
+      stars: 11471,
+      role: 'Co-first author',
+      impact: '8M+ web pages · API & pip package',
       summary:
-        'Built the screenshot renderer and the hosted search service behind pixelrag.ai, taking the paper pipeline to a public API and pip package.',
+        'Retrieval over rendered web screenshots instead of parsed HTML, shipped as an API and coding-agent skill.',
+    },
+    {
+      id: 'skypilot',
+      name: 'SkyPilot',
+      repo: 'skypilot-org/skypilot',
+      url: 'https://github.com/skypilot-org/skypilot',
+      stars: 10974,
+      role: 'Top 10 contributor · 50+ PRs',
+      impact: 'SkyServe HA Controller · 30k+ LOC',
+      summary:
+        'Built the High Availability Controller for SkyServe across multi-cloud failures, adopted by Hypermode and others.',
     },
   ],
 } as const;
 
-export const publications = [
+export type PublicationItem = {
+  year: number;
+  title: string;
+  authors: string;
+  venue: string;
+  venueUrl?: string;
+  note?: string;
+  honor?: string;
+  takeaway: string;
+  paperUrl?: string;
+  codeUrl?: string;
+  projectUrl?: string;
+  featured: boolean;
+};
+
+export const publications: readonly PublicationItem[] = [
   {
     year: 2027,
     title: 'SkyNomad: On Using Multi-Region Spot Instances to Minimize AI Batch Job Cost',
     authors:
-      'Zhifei Li*, Tian Xia*, Ziming Mao, Zihan Zhou, Ethan J. Jackson, Jamison Kerney, Zhanghao Wu, Pratik Mishra, Yi Xu, Yifan Qiao, Ion Stoica',
-    venue: 'NSDI 2027',
+      'Zhifei Li*, Tian Xia*, Ziming Mao, Zihan Zhou, Ethan J. Jackson, Jamison Kerney, Zhanghao Wu, Pratik Mishra, Yi Xu, Yifan Qiao, Scott Shenker, Ion Stoica',
+    venue: "NSDI '27",
     venueUrl: 'https://www.usenix.org/conference/nsdi27',
     note: 'To appear',
+    takeaway: 'Multi-region spot scheduling that cuts AI batch job cost by over 50% compared to prior systems.',
     paperUrl: 'https://arxiv.org/abs/2601.06520',
     featured: true,
   },
@@ -148,30 +277,22 @@ export const publications = [
     title: 'LEANN: A Low-Storage Vector Index for Personal Devices',
     authors:
       'Yichuan Wang, Zhifei Li, Shu Liu, Yongji Wu, Ziming Mao, Yilong Zhao, Xiao Yan, Zhiying Xu, Yang Zhou, Ion Stoica, Sewon Min, Matei Zaharia, Joseph E. Gonzalez',
-    venue: 'MLSys 2026',
+    venue: "MLSys '26",
     venueUrl: 'https://mlsys.org/Conferences/2026',
     honor: 'Best Paper Award',
+    takeaway: 'Graph-based vector index reducing index storage by 97% through selective on-demand recomputation.',
     paperUrl: 'https://arxiv.org/abs/2506.08276',
     codeUrl: 'https://github.com/StarTrail-org/LEANN',
     featured: true,
   },
   {
     year: 2026,
-    title: 'SkyWalker: A Locality-Aware Cross-Region Load Balancer for LLM Inference',
-    authors:
-      'Tian Xia, Ziming Mao, Jamison Kerney, Ethan J. Jackson, Zhifei Li, Jiarong Xing, Scott Shenker, Ion Stoica',
-    venue: 'EuroSys 2026',
-    venueUrl: 'https://2026.eurosys.org/',
-    paperUrl: 'https://arxiv.org/abs/2505.24095',
-    featured: false,
-  },
-  {
-    year: 2026,
     title: 'FrontierCS: Evolving Challenges for Evolving Intelligence',
     authors:
-      'Qiuyang Mang*, Wenhao Chai*, Zhifei Li*, Huanzhi Mao*, and others, Ion Stoica, Jingbo Shang, Zhuang Liu, Alvin Cheung',
-    venue: 'ICML 2026',
+      'Qiuyang Mang*, Wenhao Chai*, Zhifei Li*, Huanzhi Mao*, et al., Ion Stoica, Jingbo Shang, Zhuang Liu, Alvin Cheung',
+    venue: "ICML '26",
     venueUrl: 'https://icml.cc/Conferences/2026',
+    takeaway: 'Open-ended CS and research coding benchmark adopted in the ByteDance Seed 2.1 model card.',
     paperUrl: 'https://arxiv.org/abs/2512.15699',
     codeUrl: 'https://github.com/FrontierCS/Frontier-CS',
     projectUrl: 'https://frontier-cs.org',
@@ -182,21 +303,45 @@ export const publications = [
     title: 'PixelRAG: Web Screenshots Beat Text for Retrieval-Augmented Generation',
     authors:
       'Yichuan Wang*, Zhifei Li*, Zirui Wang, Paul Teiletche, Lesheng Jin, Matei Zaharia, Joseph E. Gonzalez, Sewon Min',
-    venue: 'arXiv',
-    note: 'Preprint',
+    venue: "ICML '26 Workshop (EMM-QA)",
+    takeaway: 'Retrieves directly over visual web screenshots rather than lossy parsed HTML.',
     paperUrl: 'https://arxiv.org/abs/2606.28344',
     codeUrl: 'https://github.com/StarTrail-org/PixelRAG',
     projectUrl: 'https://pixelrag.ai',
     featured: true,
   },
   {
-    year: 2025,
-    title: 'Barbarians at the Gate: How AI is Upending Systems Research',
+    year: 2026,
+    title: 'EvoX: Meta-Evolution for Automated Discovery',
     authors:
-      'Audrey Cheng*, Shu Liu*, Melissa Pan*, Zhifei Li, Bowen Wang, Alex Krentsel, Tian Xia, Mert Cemri, Jongseok Park, Shuo Yang, Jeff Chen, Aditya Desai, Jiarong Xing, Koushik Sen, Matei Zaharia, Ion Stoica',
-    venue: 'arXiv',
-    note: 'Preprint',
-    paperUrl: 'https://arxiv.org/abs/2510.06189',
+      'Shu Liu, Shubham Agarwal, Monishwaran Maheswaran, Mert Cemri, Zhifei Li, Qiuyang Mang, Ashwin Naren, Ethan Boneh, Audrey Cheng, Melissa Z. Pan, Alexander Du, Kurt Keutzer, Alvin Cheung, Alexandros G. Dimakis, Koushik Sen, Matei Zaharia, Ion Stoica',
+    venue: "COLM '26",
+    takeaway: 'Meta-evolution framework that adapts search strategies jointly with candidate solutions.',
+    paperUrl: 'https://arxiv.org/abs/2602.23413',
+    featured: true,
+  },
+  {
+    year: 2026,
+    title: 'SkyWalker: A Locality-Aware Cross-Region Load Balancer for LLM Inference',
+    authors:
+      'Tian Xia, Ziming Mao, Jamison Kerney, Ethan J. Jackson, Zhifei Li, Jiarong Xing, Scott Shenker, Ion Stoica',
+    venue: "EuroSys '26",
+    venueUrl: 'https://2026.eurosys.org/',
+    takeaway: 'Routes LLM inference across regions while preserving KV-cache and prefix locality.',
+    paperUrl: 'https://arxiv.org/abs/2505.24095',
     featured: false,
   },
-] as const;
+  {
+    year: 2025,
+    title: 'Let the Barbarians In: How AI Can Accelerate Systems Performance Research',
+    authors:
+      'Audrey Cheng*, Shu Liu*, Melissa Pan, Zhifei Li, Shubham Agarwal, Mert Cemri, et al., Matei Zaharia, Ion Stoica',
+    venue: 'arXiv',
+    note: 'SIGOPS Blog',
+    takeaway: 'Applies AI-driven algorithm discovery to production systems; featured on the ACM SIGOPS blog.',
+    paperUrl: 'https://arxiv.org/abs/2512.14806',
+    projectUrl:
+      'https://www.sigops.org/2026/let-the-barbarians-in-how-ai-can-accelerate-systems-performance-research/',
+    featured: true,
+  },
+];
