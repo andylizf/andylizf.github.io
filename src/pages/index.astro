@@ -128,12 +128,12 @@ const olderNews = profile.news.slice(5);
           <a class="sys-card" href={project.url} target="_blank" rel="noreferrer">
             <div class="sys-logo-row">
               {project.logoType === 'icon' ? (
-                <span class="sys-logo-wrap">
+                <span class={`sys-logo-wrap sys-logo-${project.id}`}>
                   <img src={project.logo} alt="" width="28" height="28" />
                   <span>{project.name}</span>
                 </span>
               ) : (
-                <img class="sys-logo-img" src={project.logo} alt={project.name} height="26" />
+                <img class={`sys-logo-img sys-logo-${project.id}`} src={project.logo} alt={project.name} height="26" />
               )}
               <span class="star-badge" title={`${project.stars.toLocaleString('en-US')} stars on GitHub`}>
                 <svg class="star-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -218,6 +218,9 @@ const olderNews = profile.news.slice(5);
           <summary>
             <span class="summary-closed">Show {olderNews.length} earlier updates</span>
             <span class="summary-open">Hide earlier updates</span>
+            <svg class="summary-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </summary>
           <ul class="news-list news-list-extra">
             {olderNews.map((item) => (
