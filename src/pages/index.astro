@@ -13,8 +13,10 @@ const openSource = await Promise.all(
     stars: await fetchStars(project.repo, project.stars),
   })),
 );
-const researchSystems = openSource.filter((project) => project.group === 'systems');
-const agentTools = openSource.filter((project) => project.group === 'tools');
+const systemGroups = [
+  { cls: 'systems-grid', items: openSource.filter((project) => project.group === 'systems') },
+  { cls: 'tools-grid', items: openSource.filter((project) => project.group === 'tools') },
+];
 
 const insights = (await getCollection('insights'))
   .filter((post) => !post.data.draft && post.data.date <= new Date())
@@ -125,60 +127,45 @@ const olderNews = profile.news.slice(5);
           GitHub @andylizf <span aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="systems-grid">
-        {researchSystems.map((project) => (
-          <a class="sys-card" href={project.url} target="_blank" rel="noreferrer">
-            <div class="sys-logo-row">
-              {project.logoType === 'icon' ? (
-                <span class={`sys-logo-wrap sys-logo-${project.id}`}>
-                  <img src={project.logo} alt="" width="28" height="28" />
-                  <span>{project.name}</span>
+      {systemGroups.map((group) => (
+        <div class={group.cls}>
+          {group.items.map((project) => (
+            <a class="sys-card" href={project.url} target="_blank" rel="noreferrer">
+              <div class="sys-logo-row">
+                {project.logoType === 'icon' ? (
+                  <span class={`sys-logo-wrap sys-logo-${project.id}`}>
+                    <img src={project.logo} alt="" width="28" height="28" />
+                    <span>{project.name}</span>
+                  </span>
+                ) : project.logoType === 'glyph' ? (
+                  <span class={`sys-logo-wrap sys-logo-${project.id}`}>
+                    <svg class="tool-glyph" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+                      <rect width="28" height="28" rx="6" fill="#11161d" />
+                      <path d="M8 9.5 13 14l-5 4.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M14.5 18.5H20" fill="none" stroke="#ff5a1f" stroke-width="2.4" stroke-linecap="round" />
+                    </svg>
+                    <span>{project.name}</span>
+                  </span>
+                ) : (
+                  <img class={`sys-logo-img sys-logo-${project.id}`} src={project.logo} alt={project.name} height="26" />
+                )}
+                <span class="gh-star" title={`${project.stars.toLocaleString('en-US')} stars on GitHub`}>
+                  <span class="gh-star-btn">
+                    <svg class="gh-star-ico" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+                    </svg>
+                    <span class="gh-star-label">Star</span>
+                  </span>
+                  <span class="gh-star-count">{formatStars(project.stars)}</span>
                 </span>
-              ) : (
-                <img class={`sys-logo-img sys-logo-${project.id}`} src={project.logo} alt={project.name} height="26" />
-              )}
-              <span class="star-badge" title={`${project.stars.toLocaleString('en-US')} stars on GitHub`}>
-                <svg class="star-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-                <span>{formatStars(project.stars)}</span>
-              </span>
-            </div>
-            <p class="sys-role">{project.role}</p>
-            <p class="sys-summary">{project.summary}</p>
-            <p class="sys-meta">{project.impact}</p>
-          </a>
-        ))}
-      </div>
-      <div class="tools-grid">
-        {agentTools.map((project) => (
-          <a class="sys-card" href={project.url} target="_blank" rel="noreferrer">
-            <div class="sys-logo-row">
-              {project.logoType === 'glyph' ? (
-                <span class={`sys-logo-wrap sys-logo-${project.id}`}>
-                  <svg class="tool-glyph" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
-                    <rect width="28" height="28" rx="6" fill="#11161d" />
-                    <path d="M8 9.5 13 14l-5 4.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M14.5 18.5H20" fill="none" stroke="#ff5a1f" stroke-width="2.4" stroke-linecap="round" />
-                  </svg>
-                  <span>{project.name}</span>
-                </span>
-              ) : (
-                <img class={`sys-logo-img sys-logo-${project.id}`} src={project.logo} alt={project.name} height="26" />
-              )}
-              <span class="star-badge" title={`${project.stars.toLocaleString('en-US')} stars on GitHub`}>
-                <svg class="star-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-                <span>{formatStars(project.stars)}</span>
-              </span>
-            </div>
-            <p class="sys-role">{project.role}</p>
-            <p class="sys-summary">{project.summary}</p>
-            <p class="sys-meta">{project.impact}</p>
-          </a>
-        ))}
-      </div>
+              </div>
+              <p class="sys-role">{project.role}</p>
+              <p class="sys-summary">{project.summary}</p>
+              <p class="sys-meta">{project.impact}</p>
+            </a>
+          ))}
+        </div>
+      ))}
     </div>
   </section>
 
