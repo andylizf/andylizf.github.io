@@ -720,7 +720,6 @@ a:hover {
 }
 
 .pub-title {
-  max-width: 72ch;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -737,7 +736,6 @@ a:hover {
 }
 
 .pub-authors {
-  max-width: 72ch;
   font-size: 0.89rem;
   line-height: 1.5;
   color: var(--muted);
@@ -813,7 +811,6 @@ a.pub-venue:hover {
 }
 
 .pub-takeaway {
-  max-width: 72ch;
   font-size: 0.9rem;
   line-height: 1.52;
   color: var(--ink-soft);

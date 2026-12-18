@@ -164,18 +164,6 @@ export const profile = {
       role: 'Artifact Evaluation Committee',
       detail: "OSDI '25 · USENIX ATC '25 · ACM SIGOPS ATC '26 · MLSys '26",
     },
-    {
-      role: 'Head Teaching Assistant, Introduction to Computer Systems',
-      detail: 'Led 6 TAs for 200+ students · Fall 2024 & Spring 2025',
-    },
-    {
-      role: 'President, RUC Computer Association',
-      detail: '100+ members across 6 departments · 2024–2025',
-    },
-    {
-      role: 'Co-founder, Cheese (okcheese.com)',
-      detail: 'Project-based learning platform with AI agents · since\u00A02023',
-    },
   ],
   // `stars` is the fallback when the build-time GitHub API lookup is rate-limited or offline.
   openSource: [
