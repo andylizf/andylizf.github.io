@@ -124,29 +124,12 @@ export const profile = {
       text: 'Won First Place at the National Computer System Capability Competition.',
     },
     {
-      date: 'Aug 2025',
-      isoDate: '2025-08',
-      text: 'Received the CCF Elite Collegiate Award (<100 recipients nationally).',
-    },
-    {
       date: 'Jul 2025',
       isoDate: '2025-07',
       text: 'Joined UC Berkeley Sky Computing Lab as a Visiting Student Researcher.',
     },
-    {
-      date: 'May 2025',
-      isoDate: '2025-05',
-      text: "Received Dean's Scholarship, Gaoling School of AI.",
-    },
   ],
   awards: [
-    {
-      title: 'Beijing Municipal Outstanding Graduate',
-      zh: '北京市优秀毕业生',
-      selectivity: 'top 5% citywide',
-      date: 'Jun 2026',
-      isoDate: '2026-06',
-    },
     {
       title: 'Best Research Paper Award, MLSys 2026',
       zh: '',
@@ -164,13 +147,6 @@ export const profile = {
       major: true,
     },
     {
-      title: 'Pioneer Medal, Renmin University',
-      zh: '先锋奖章',
-      selectivity: '8 of 106',
-      date: 'May 2026',
-      isoDate: '2026-05',
-    },
-    {
       title: 'First Place, National System Capability Competition',
       zh: '全国计算机系统能力大赛第一名',
       selectivity: '1st of ~10,000',
@@ -178,39 +154,11 @@ export const profile = {
       isoDate: '2025-11',
     },
     {
-      title: 'CCF Elite Collegiate Award',
-      zh: 'CCF优秀大学生奖',
-      selectivity: '<100 nationally',
-      date: 'Aug 2025',
-      isoDate: '2025-08',
-    },
-    {
-      title: "Dean's Scholarship, Gaoling School of AI",
-      zh: '高瓴人工智能学院院长奖学金',
-      selectivity: '15 of 2,000',
-      date: 'May 2025',
-      isoDate: '2025-05',
-    },
-    {
       title: 'National Scholarship',
       zh: '国家奖学金',
       selectivity: 'top 0.2% nationally',
       date: 'Sep 2024',
       isoDate: '2024-09',
-    },
-    {
-      title: 'First-Class Scholarship for Social Service',
-      zh: '社会工作一等奖学金',
-      selectivity: '48 of 35,000',
-      date: 'Sep 2023',
-      isoDate: '2023-09',
-    },
-    {
-      title: 'First Prize, NOIP (Beijing)',
-      zh: 'NOIP 一等奖',
-      selectivity: 'National Olympiad in Informatics in Provinces',
-      date: 'Dec 2019',
-      isoDate: '2019-12',
     },
   ],
   service: [
@@ -239,6 +187,7 @@ export const profile = {
   openSource: [
     {
       id: 'leann',
+      group: 'systems',
       name: 'LEANN',
       repo: 'StarTrail-org/LEANN',
       url: 'https://github.com/StarTrail-org/LEANN',
@@ -252,6 +201,7 @@ export const profile = {
     },
     {
       id: 'pixelrag',
+      group: 'systems',
       name: 'PixelRAG',
       repo: 'StarTrail-org/PixelRAG',
       url: 'https://github.com/StarTrail-org/PixelRAG',
@@ -265,6 +215,7 @@ export const profile = {
     },
     {
       id: 'skypilot',
+      group: 'systems',
       name: 'SkyPilot',
       repo: 'skypilot-org/skypilot',
       url: 'https://github.com/skypilot-org/skypilot',
@@ -275,6 +226,34 @@ export const profile = {
       impact: 'SkyServe HA Controller · 30k+ LOC',
       summary:
         'Built the High Availability Controller for SkyServe across multi-cloud failures, adopted in production.',
+    },
+    {
+      id: 'open-daytona',
+      group: 'tools',
+      name: 'open-daytona',
+      repo: 'andylizf/open-daytona',
+      url: 'https://github.com/andylizf/open-daytona',
+      logo: '/images/open-daytona-logo.svg',
+      logoType: 'wordmark',
+      stars: 362,
+      role: 'Creator · Rootless RL Sandboxes',
+      impact: '0.070 s median round trip · 4.0 s ready · 1,536-episode replay',
+      summary:
+        'Self-hosted gVisor Linux sandboxes on Slurm clusters with no root or Docker, driven by the unmodified Daytona Python SDK.',
+    },
+    {
+      id: 'nonstop',
+      group: 'tools',
+      name: 'nonstop',
+      repo: 'andylizf/nonstop',
+      url: 'https://github.com/andylizf/nonstop',
+      logo: '',
+      logoType: 'glyph',
+      stars: 270,
+      role: 'Creator · Autonomous Agent Loop',
+      impact: 'Pre-flight risk gate · blocker framework · stop hook',
+      summary:
+        'Overnight autonomous work mode for Claude Code with pre-flight risk checks, blocker rules, and session-scoped stop hooks.',
     },
   ],
 } as const;

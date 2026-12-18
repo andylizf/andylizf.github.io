@@ -21,6 +21,8 @@ export const entityLinks: Record<string, string> = {
   PixelRAG: 'https://github.com/StarTrail-org/PixelRAG',
   FrontierCS: 'https://frontier-cs.org',
   SkyPilot: 'https://github.com/skypilot-org/skypilot',
+  'open-daytona': 'https://github.com/andylizf/open-daytona',
+  nonstop: 'https://github.com/andylizf/nonstop',
   'okcheese.com': 'https://okcheese.com',
 
   // Venues

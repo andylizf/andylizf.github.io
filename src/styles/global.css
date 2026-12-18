@@ -476,6 +476,12 @@ a:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
 
 .sys-card {
   display: flex;
@@ -513,6 +519,13 @@ a:hover {
 }
 .sys-logo-skypilot {
   height: 21px;
+}
+.sys-logo-open-daytona {
+  height: 26px;
+  max-width: 175px;
+}
+.tool-glyph {
+  flex: none;
 }
 .sys-logo-wrap {
   display: inline-flex;
@@ -1128,6 +1141,7 @@ a.pub-venue:hover {
   .hero-split,
   .flagship-box,
   .systems-grid,
+  .tools-grid,
   .awards-grid,
   .service-grid,
   .about-layout {
