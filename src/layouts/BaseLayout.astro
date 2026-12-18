@@ -102,16 +102,5 @@ const isAbout = pathname.startsWith('/about');
         </div>
       </div>
     </footer>
-
-    <script>
-      const rows = document.querySelectorAll<HTMLElement>('.spotlight-row');
-      for (const row of rows) {
-        row.addEventListener('pointermove', (e) => {
-          const rect = row.getBoundingClientRect();
-          row.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          row.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
-      }
-    </script>
   </body>
 </html>

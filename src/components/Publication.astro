@@ -24,7 +24,7 @@ const resourceLinks = [
 ].filter((link): link is { label: string; url: string } => Boolean(link.url));
 ---
 
-<article class={`pub-row spotlight-row ${showYear ? 'with-year' : 'no-year'}`}>
+<article class={`pub-row ${showYear ? 'with-year' : 'no-year'}`}>
   {showYear && <div class="pub-year">{publication.year}</div>}
   <div class="pub-main">
     <h3 class="pub-title">

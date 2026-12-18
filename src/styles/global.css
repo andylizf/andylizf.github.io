@@ -57,6 +57,7 @@ body {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.001ms !important;
   }
 }
@@ -187,6 +188,14 @@ a:hover {
   border-radius: 2px;
   transform: rotate(8deg);
   flex: none;
+  animation: tile-spin 9s linear infinite;
+}
+.brand:hover .brand-tile {
+  animation-duration: 1.5s;
+}
+@keyframes tile-spin {
+  from { transform: rotate(8deg); }
+  to { transform: rotate(368deg); }
 }
 
 .nav {
@@ -252,21 +261,21 @@ a:hover {
 
 .affil-stack {
   display: grid;
-  gap: 0.65rem;
-  padding: 0.8rem 0;
+  gap: 0.78rem;
+  padding: 0.9rem 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .affil-row {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.82rem;
-  line-height: 1.3;
+  gap: 0.72rem;
+  font-size: 0.9rem;
+  line-height: 1.32;
 }
 .affil-row img {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   flex: none;
 }
@@ -274,11 +283,12 @@ a:hover {
   display: block;
   color: var(--ink);
   font-weight: 600;
+  font-size: 0.92rem;
 }
 .affil-row span {
   display: block;
   color: var(--muted);
-  font-size: 0.77rem;
+  font-size: 0.83rem;
 }
 
 .icon-grid {
@@ -335,20 +345,56 @@ a:hover {
 }
 
 .hero-role {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.88rem;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
   font-weight: 500;
-  color: var(--muted);
-  margin-bottom: 0.45rem;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.28rem 0.68rem 0.28rem 0.56rem;
+  margin-bottom: 0.7rem;
+}
+.hero-role::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: status-scan 4.2s ease-in-out infinite;
 }
 .status-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
   flex: none;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: dot-pulse 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+@keyframes dot-pulse {
+  0% { transform: scale(0.75); opacity: 0.75; }
+  75%, 100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes status-scan {
+  0% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(100%); }
 }
 
 .hero-right h1 {
@@ -644,11 +690,9 @@ a:hover {
 }
 
 .pub-row {
-  position: relative;
   display: grid;
   gap: 1rem;
   padding: 1.08rem 0;
-  border-radius: var(--radius);
   border-top: 1px solid var(--line);
 }
 .pub-row:first-child {
@@ -660,24 +704,6 @@ a:hover {
 }
 .pub-row.no-year {
   grid-template-columns: minmax(0, 1fr);
-}
-
-.spotlight-row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--accent) 6%, transparent),
-    transparent 68%
-  );
-}
-.spotlight-row:hover::before {
-  opacity: 1;
 }
 
 .pub-year {
@@ -834,32 +860,31 @@ a.pub-venue:hover {
 }
 
 .news-more {
-  margin-top: 0.75rem;
+  margin-top: 0.65rem;
 }
 .news-more summary {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 34px;
+  gap: 0.35rem;
+  min-height: 28px;
   margin-left: calc(88px + 1rem);
   cursor: pointer;
   list-style: none;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--muted);
-  padding: 0.3rem 0.72rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--surface);
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  transition: color 0.16s ease;
 }
 .news-more summary::-webkit-details-marker {
   display: none;
 }
 .news-more summary:hover {
-  border-color: var(--accent);
   color: var(--accent-ink);
-  background: var(--accent-wash);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .news-more .summary-chev {
   flex: none;
@@ -1263,7 +1288,7 @@ a.pub-venue:hover {
   .news-more summary {
     margin-left: 0;
     min-height: 44px;
-    padding: 0.45rem 0.85rem;
+    padding: 0.35rem 0;
   }
 }
 

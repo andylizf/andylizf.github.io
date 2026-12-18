@@ -19,12 +19,6 @@ export const profile = {
       logo: '/images/berkeley-seal.svg',
       alt: 'UC Berkeley seal',
     },
-    {
-      name: 'Cheese',
-      role: 'Co-founder · okcheese.com',
-      logo: '/images/cheese-logo.svg',
-      alt: 'Cheese logo',
-    },
   ],
   flagship: {
     title: 'ArtRL',
@@ -37,7 +31,7 @@ export const profile = {
       'ArtRL turns static RL tasks into living training data via async coding agents: Qwen3.5-9B reaches 40.2% on Terminal-Bench 2.1 (surpassing 35B Fixed RL at 39.6%) from 1,235 seeds, with gains scaling to 122B-A10B.',
     links: [
       { label: 'artrl.ai', url: 'https://artrl.ai/' },
-      { label: 'Paper', url: 'https://arxiv.org/pdf/2612.21970' },
+      { label: 'Paper', url: 'https://arxiv.org/abs/2612.21970' },
       { label: 'Code', url: 'https://github.com/facebookresearch/ArtRL' },
     ],
   },
@@ -194,7 +188,7 @@ export const profile = {
       logo: '/images/leann-logo.png',
       logoType: 'wordmark',
       stars: 13873,
-      role: "Co-author & release lead · MLSys '26 Best Paper",
+      role: "MLSys '26 Best Paper · Release lead",
       impact: '97% less storage · 40k+ downloads',
       summary:
         'Low-storage vector index enabling on-device personal RAG by recomputing embeddings on demand.',
@@ -295,7 +289,7 @@ export const publications: readonly PublicationItem[] = [
     note: 'Preprint',
     takeaway:
       'Treats RL tasks as living training data via async coding agents; Qwen3.5-9B reaches 40.2% on Terminal-Bench 2.1 (surpassing 35B Fixed RL at 39.6%) with gains scaling to 122B-A10B.',
-    paperUrl: 'https://arxiv.org/pdf/2612.21970',
+    paperUrl: 'https://arxiv.org/abs/2612.21970',
     codeUrl: 'https://github.com/facebookresearch/ArtRL',
     projectUrl: 'https://artrl.ai/',
     featured: true,
